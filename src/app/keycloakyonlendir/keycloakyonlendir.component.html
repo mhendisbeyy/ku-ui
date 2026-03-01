@@ -1,0 +1,112 @@
+<div class="grid" style="width: 100%; padding-left: 25px;">
+    <div class="col-12 lg:col-6 xl:col-6" style="height: 95vh !important; margin-top:10px">
+        <div class="card mb-0" style="height: 95vh !important; margin-top:10px; padding-top: 10vh;">
+            <div class="flex align-items-center justify-content-center"
+                style="text-align: center !important;top:50% !important">
+
+                <h1>MİLLİ SAVUNMA BAKANLIĞI</h1>
+            </div>
+            <div class="flex align-items-center justify-content-center " style="text-align: center !important;">
+
+
+
+                <h2 style="color:red">KURUMSAL UYGULAMALAR</h2>
+            </div>
+            <div class="flex align-items-center justify-content-center "
+                style="text-align: center !important; margin-top: 40px;">
+
+                <img src="assets/resim/logo.png" style="height: 30vh; width: auto;">
+
+
+            </div>
+            <div class="flex align-items-center justify-content-center "
+                style="text-align: center !important; margin-top: 40px;">
+
+                <button class="buttona" (click)="login()" style="vertical-align:middle">
+
+                    <span>GİRİŞ </span></button>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 lg:col-6 xl:col-6" style="height: 95vh !important; margin-top:10px">
+        <div class="card mb-0" style="height: 95vh !important; margin-top:10px; padding-top: 10vh; overflow-y: scroll">
+            <div class="flex align-items-center justify-content-center"
+                style="text-align: center !important;top:50% !important">
+
+                <h2 style="color:rgb(221, 59, 0)">DUYURULAR</h2>
+            </div>
+
+            <div class="flex align-items-center" style="text-align: center !important;">
+                <p-table style="width: 100% !important;"
+                    [style]="{'width':'100% !important','overflow':'auto!important'}" #dt [value]="duyurulist"
+                    [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true"
+                    styleClass="p-datatable-gridlines" responsiveLayout="scroll"
+                    currentPageReportTemplate="{totalRecords} kayıttan {first} ile {last} arasındaki kayıt gösteriliyor."
+                    [rowHover]="true" dataKey="id">
+
+
+                    <ng-template pTemplate="caption">
+                        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                            <h5 class="m-0"></h5>
+                            <span class="block mt-2 md:mt-0 p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Ara..."
+                                    class="w-full sm:w-auto" />
+                            </span>
+                        </div>
+                    </ng-template>
+
+
+
+                    <ng-template pTemplate="body" let-tatilGunuD let-i="rowIndex">
+                        <tr>
+
+                            <td [hidden]="true" style="width:14%; min-width:10rem;margin: 11px !important;"><span
+                                    class="p-column-title">Id</span>
+                                {{ tatilGunuD.id}}
+                            </td>
+                            <td style="width:1%; align-items: center !important;vertical-align: middle !important;">
+                                <div
+                                    class="flex align-items-center justify-content-center bg-blue-100 border-circle mr-3 flex-shrink-0">
+                                    <i class="pi pi-circle-on text-xl text-blue-500"></i>
+                                </div>
+                            </td>
+                            <td style="width:18%; min-width:10rem;padding: 11px !important; ">
+                                {{tatilGunuD.adi}}
+                            </td>
+                            <td style="width:1%; text-align:center; ">
+                                <button pButton pRipple label="" icon="pi pi-plus" class="p-button-success mr-2"
+                                    (click)="showDialog()"></button>
+                            </td>
+
+
+                        </tr>
+                    </ng-template>
+                </p-table>
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<p-dialog [(visible)]="aciklamaDialog" [style]="{width: '750px'}" header="Duyuru Açıklaması" [modal]="true"
+    class="p-fluid">
+    <ng-template pTemplate="content">
+        asdf
+
+
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Çık" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+
+    </ng-template>
+</p-dialog>

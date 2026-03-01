@@ -1,0 +1,122 @@
+<p-toast></p-toast>
+<p-toolbar styleClass="mb-4">
+    <ng-template pTemplate="left">
+        <div class="my-2">
+            <button pButton pRipple label="Yeni" icon="pi pi-plus" class="p-button-success mr-2"
+                (click)="newrol()"></button>
+            <!-- <button pButton pRipple label="Delete" icon="pi pi-trash" class="p-button-danger"
+            (click)="deleteSelectedrols()"
+            [disabled]="!selectedrols || !selectedrols.length"></button> -->
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="right">
+
+
+        <button type="button" pButton pRipple icon="pi pi-file" (click)="dt.exportCSV()" class="mr-2" pTooltip="CSV"
+            tooltipPosition="bottom"></button>
+        <button type="button" pButton pRipple icon="pi pi-file-excel" (click)="exportExcel()"
+            class="p-button-success mr-2" pTooltip="EXCEL" tooltipPosition="bottom"></button>
+        <button type="button" pButton pRipple icon="pi pi-file-pdf" (click)="exportPdf()" class="p-button-warning mr-2"
+            pTooltip="PDF" tooltipPosition="bottom"></button>
+
+    </ng-template>
+</p-toolbar>
+
+<p-table [style]="{'width':'100% !important','overflow':'auto!important'}" #dt [value]="rolList" [rows]="10"
+    [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" [columns]="cols"
+    currentPageReportTemplate="{totalRecords} kayıttan {first} ile {last} arasındaki kayıt gösteriliyor."
+    [rowHover]="true">
+    <ng-template pTemplate="caption">
+        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+            <h5 class="m-0"></h5>
+            <span class="block mt-2 md:mt-0 p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Ara..."
+                    class="w-full sm:w-auto" />
+            </span>
+        </div>
+    </ng-template>
+
+
+    <ng-template pTemplate="header">
+        <tr>
+
+            <th [hidden]="true">Id <p-sortIcon field="id"></p-sortIcon></th>
+            <th pSortableColumn="siraNo">Sıra No <p-sortIcon field="siraNo"></p-sortIcon></th>
+            <th pSortableColumn="name">Rol Adı <p-sortIcon field="name"></p-sortIcon></th>
+
+            <th class="islemButtonWitdh">İşlem</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rolD let-i="rowIndex">
+        <tr>
+
+
+            <td [hidden]="true" style="width:14%; min-width:10rem;"><span class="p-column-title">Id</span>
+                {{ rolD.id}}
+            </td>
+
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Sıra No</span>
+                {{i+1}}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Rol Adı</span>
+                {{rolD.name }}
+            </td>
+            
+            <td style="width:10%; min-width:8rem;">
+                <div class="flex">
+                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2"
+                        (click)="editrol(rolD)" pTooltip="Düzenle"></button>
+                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                        (click)="deleterol(rolD)" pTooltip="Sil"></button>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+
+
+<p-dialog [(visible)]="rolDialog" [style]="{width: '750px'}" header="Kullanıcı Kaydet" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Kullanıcı Adı</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="name" [(ngModel)]="role.name" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !role.name}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !role.name">Lütfen Kullanıcı Adı
+                    Giriniz</small>
+            </div>
+        </div>
+        
+
+
+        
+        <div style="height:290px !important;">
+
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Çık" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Kaydet" icon="pi pi-check" class="p-button-text" (click)="saverol()"></button>
+    </ng-template>
+</p-dialog>
+<p-dialog [(visible)]="deleterolDialog" header="Sil" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Silmek İstediğinize Emin Misiniz?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Hayır"
+            (click)="deleterolDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Evet"
+            (click)="confirmDelete()"></button>
+    </ng-template>
+</p-dialog>

@@ -1,0 +1,247 @@
+<p-toast></p-toast>
+<p-toolbar styleClass="mb-4">
+    <ng-template pTemplate="left">
+        <div class="my-2">
+            <button pButton pRipple label="Yeni" icon="pi pi-plus" class="p-button-success mr-2"
+                (click)="newserver()"></button>
+            <!-- <button pButton pRipple label="Delete" icon="pi pi-trash" class="p-button-danger"
+            (click)="deleteSelectedusers()"
+            [disabled]="!selectedusers || !selectedusers.length"></button> -->
+        </div>
+    </ng-template>
+    <ng-template pTemplate="right">
+
+
+        <button type="button" pButton pRipple icon="pi pi-file" (click)="dt.exportCSV()" class="mr-2" pTooltip="CSV"
+            tooltipPosition="bottom"></button>
+        <button type="button" pButton pRipple icon="pi pi-file-excel" (click)="exportExcel()"
+            class="p-button-success mr-2" pTooltip="EXCEL" tooltipPosition="bottom"></button>
+        <button type="button" pButton pRipple icon="pi pi-file-pdf" (click)="exportPdf()" class="p-button-warning mr-2"
+            pTooltip="PDF" tooltipPosition="bottom"></button>
+
+    </ng-template>
+</p-toolbar>
+
+<p-table [style]="{'width':'100% !important','overflow':'auto!important'}" #dt [value]="serverList" [rows]="10"
+    [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true" [columns]="cols"
+    currentPageReportTemplate="{totalRecords} kayıttan {first} ile {last} arasındaki kayıt gösteriliyor."
+    [rowHover]="true">
+    <ng-template pTemplate="caption">
+        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+            <h5 class="m-0"></h5>
+            <span class="block mt-2 md:mt-0 p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Ara..."
+                    class="w-full sm:w-auto" />
+            </span>
+        </div>
+    </ng-template>
+
+
+    <ng-template pTemplate="header">
+        <tr>
+
+            <th [hidden]="true">Id <p-sortIcon field="id"></p-sortIcon></th>
+            <th pSortableColumn="id">Sıra No <p-sortIcon field="siraNo"></p-sortIcon></th>
+            <th pSortableColumn="sunucuAdi">Sunucu Adı <p-sortIcon field="sunucuAdi"></p-sortIcon></th>
+            <th pSortableColumn="agId">Ağ <p-sortIcon field="agId"></p-sortIcon></th>
+            <th pSortableColumn="sunucuIp">Sunucu IP <p-sortIcon field="sunucuIp"></p-sortIcon></th>
+            <th pSortableColumn="sunucuOsId">İşletim Sistemi <p-sortIcon field="sunucuOsId"></p-sortIcon></th>
+            <th pSortableColumn="kullaniciAdi">Kullanıcı Adı <p-sortIcon field="kullaniciAdi"></p-sortIcon></th>
+            <th pSortableColumn="sifre">Şifre<p-sortIcon field="sifre"></p-sortIcon></th>
+            <th pSortableColumn="uygulamaPath">Uygulama Path<p-sortIcon field="uygulamaPath"></p-sortIcon></th>
+            <th pSortableColumn="aciklama">Açıklama<p-sortIcon field="aciklama"></p-sortIcon></th>
+            <th pSortableColumn="aktif">Aktif <p-sortIcon field="aktif"></p-sortIcon></th>
+            <th class="islemButtonWitdh">İşlem</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-server let-i="rowIndex">
+        <tr>
+
+
+            <td [hidden]="true" style="width:14%; min-width:10rem;"><span class="p-column-title">Id</span>
+                {{ server.id}}
+            </td>
+
+            <td style="width:40%; min-width:5rem;">
+                <span class="p-column-title">Sıra No</span>
+                {{i+1}}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Sunucu Adı</span>
+                {{server.sunucuAdi }}
+            </td>
+            <td style="width:40%; min-width:5rem;">
+                <span class="p-column-title">Ağ</span>
+                {{server.agAdi}}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Sunucu IP</span>
+                {{server.sunucuIp }}
+            </td>
+            <td style="width:40%; min-width:5rem;">
+                <span class="p-column-title">İşletim Sistemi</span>
+                {{server.osAdi }}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Kullanıcı Adı</span>
+                {{server.kullaniciAdi }}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Şifre</span>
+                {{server.sifre }}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Uygulama Path</span>
+                {{server.uygulamaPath }}
+            </td>
+            <td style="width:40%; min-width:10rem;">
+                <span class="p-column-title">Açıklama</span>
+                {{server.aciklama }}
+            </td>
+
+            <td style="width:40%; min-width:8rem;">
+                <span class="p-column-title">Aktif</span>
+                <p-toggleButton [disabled]="true" [(ngModel)]=server.aktif onLabel="Aktif"
+                    offLabel="Pasif"></p-toggleButton>
+            </td>
+
+            <td style="width:10%; min-width:8rem;">
+                <div class="flex">
+                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2"
+                        (click)="editSunucu(server)" pTooltip="Düzenle"></button>
+                    <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                        (click)="deleteSunucu(server)" pTooltip="Sil"></button>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+
+
+<p-dialog [(visible)]="sunucuDialog" [style]="{width: '750px'}" header="Sunucu Bilgisi Kaydet" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Sunucu Adı</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.sunucuAdi" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.sunucuAdi}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.sunucuAdi">Lütfen Sunucu Adı
+                    Giriniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Ağ</label>
+            </div>
+            <div class="col-6 md:col-6">
+                 <p-dropdown [options]="selectAgList" [(ngModel)]="server.agIdNo"  optionLabel="ag" 
+                 optionValue="id" placeholder="Ağ tipini Seçiniz..." [showClear]="true"></p-dropdown> 
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Sunucu IP</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.sunucuIp" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.sunucuIp}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.sunucuIp">Lütfen Sunucu IP
+                    Giriniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">İşletim Sistemi</label>
+            </div>
+            <div class="col-6 md:col-6">
+                    <p-dropdown [options]="selectOsList" [(ngModel)]="server.sunucuOsId"  optionLabel="os" 
+                    optionValue="id" placeholder="İşletim Sistemi Seçiniz..." [showClear]="true"></p-dropdown> 
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Kullanıcı Adı</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.kullaniciAdi" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.kullaniciAdi}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.kullaniciAdi">Lütfen Kullanıcı Adı
+                    Seçiniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Şifre</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.sifre" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.sifre}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.sifre">Lütfen Şifre
+                    Seçiniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Uygulama Path</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.uygulamaPath" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.uygulamaPath}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.uygulamaPath">Lütfen Uygulama Path
+                    Seçiniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid marginbottom">
+            <div class="col-6 md:col-6">
+                <label for="adi,">Açıklama</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <input type="text" pInputText id="adi" [(ngModel)]="server.aciklama" required autofocus
+                    [ngClass]="{'ng-invalid ng-dirty' : submitted && !server.aciklama}" />
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && !server.aciklama">Lütfen Açıklama
+                    Seçiniz</small>
+            </div>
+        </div>
+
+        <div class="grid formgrid">
+            <div class="col-6 md:col-6">
+                <label for="enabled">Aktif</label>
+            </div>
+            <div class="col-6 md:col-6">
+                <p-inputSwitch id="enabled" [(ngModel)]="server.aktif"></p-inputSwitch>
+            </div>
+        </div>
+        <div style="height:290px !important;">
+
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Çık" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Kaydet" icon="pi pi-check" class="p-button-text" (click)="saveSunucu()"></button>
+    </ng-template>
+</p-dialog>
+<p-dialog [(visible)]="deletesunucuDialog" header="Sil" [modal]="true" [style]="{width:'450px'}">
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Pasife Almak İstediğinize Emin Misiniz?</span>
+    </div>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Hayır"
+            (click)="deletesunucuDialog = false"></button>
+        <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Evet"
+            (click)="confirmDelete()"></button>
+    </ng-template>
+</p-dialog>
